@@ -1,11 +1,11 @@
 package snakegame;
 
 import javax.swing.*;
-import java.awt.*;
+import java.awt.*; // to import color classes
 import java.awt.event.*;
 
 public class Board extends JPanel implements ActionListener {
-    
+
     private Image apple;
     private Image dot;
     private Image head;
@@ -21,14 +21,14 @@ public class Board extends JPanel implements ActionListener {
     private final int y[] = new int[ALL_DOTS];
     
     private boolean leftDirection = false;
-    private boolean rightDirection = true;
+    private boolean rightDirection = true; // initially the snake is moving towards right
     private boolean upDirection = false;
     private boolean downDirection = false;
     
-    private boolean inGame = true;
+    private boolean inGame = true; 
     
     private int dots;
-    private Timer timer;
+    private Timer timer; 
     
     Board() {
         addKeyListener(new TAdapter());
@@ -74,7 +74,8 @@ public class Board extends JPanel implements ActionListener {
         apple_y = r * DOT_SIZE;
     }
     
-    public void paintComponent(Graphics g) {
+    public void paintComponent(Graphics g)//
+     {
         super.paintComponent(g);
         
         draw(g);
@@ -110,7 +111,7 @@ public class Board extends JPanel implements ActionListener {
     
     public void move() {
         for (int i = dots ; i > 0 ; i--) {
-            x[i] = x[i - 1];
+             x[i] = x[i - 1];
             y[i] = y[i - 1];
         }
         
